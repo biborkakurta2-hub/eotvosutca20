@@ -361,6 +361,34 @@ footer li{list-style:none;margin-bottom:8px}
 /* ---------- reveal animáció ---------- */
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
 .reveal.in{opacity:1;transform:none}
+
+/* --- lakáskártyák: 3D lapozható körhinta --- */
+.cf{position:relative;margin:56px calc(50% - 50vw) 0;padding:64px 0 54px;background:radial-gradient(120% 90% at 50% 0%,#2a241b 0%,#17140f 62%);color:#EFE9DC;overflow:hidden}
+.cf-head{text-align:center;padding:0 6vw}
+.cf-head .eyebrow{color:var(--gold-line);display:flex;justify-content:center;margin:0}.cf-head .eyebrow::before{display:none}
+.cf-head h3{font-family:var(--serif);font-weight:500;font-size:clamp(30px,4vw,48px);margin:6px 0 0;color:#EFE9DC}
+.cf-head h3 i{color:#D9B56A}
+.cf-stage{position:relative;height:clamp(420px,52vw,500px);margin-top:34px;perspective:1600px;touch-action:pan-y;cursor:grab;user-select:none}
+.cf-stage.drag{cursor:grabbing}
+.cf-card{position:absolute;left:50%;top:0;width:min(400px,74vw);transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.75,.2,1),opacity .6s,filter .6s;background:#1f1b15;border:1px solid rgba(198,168,104,.35);box-shadow:0 40px 80px rgba(0,0,0,.55);cursor:pointer;will-change:transform}
+.cf-img{position:relative;aspect-ratio:4/3;overflow:hidden;background:#111}
+.cf-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .9s ease,transform 4s ease}
+.cf-img img.on{opacity:1;transform:scale(1)}
+.cf-card.center:hover .cf-img img.on{transform:scale(1.05)}
+.cf-body{padding:20px 24px 22px}
+.cf-no{font-size:10.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold-line);margin:0}
+.cf-body h4{font-family:var(--serif);font-weight:500;font-size:30px;line-height:1.1;margin:6px 0 4px;color:#EFE9DC}
+.cf-meta{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:rgba(239,233,220,.72);margin:0}
+.cf-go{display:inline-block;margin-top:16px;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:#D9B56A;border-bottom:1px solid rgba(217,181,106,.5);padding-bottom:3px}
+.cf-card:not(.center) .cf-go{opacity:0}
+.cf-nav{position:absolute;top:calc(64px + 34px + 90px + clamp(420px,52vw,500px)*.3);z-index:50;width:52px;height:52px;border-radius:50%;border:1px solid rgba(198,168,104,.6);background:rgba(23,20,15,.6);color:#EFE9DC;font-size:22px;cursor:pointer;transition:background .25s}
+.cf-nav:hover{background:rgba(169,132,62,.85)}
+.cf-prev{left:max(3vw,calc(50% - 600px))}.cf-next{right:max(3vw,calc(50% - 600px))}
+.cf-dots{display:flex;justify-content:center;gap:10px;margin-top:6px}
+.cf-dots button{width:26px;height:2px;border:0;padding:0;background:rgba(239,233,220,.25);cursor:pointer;transition:background .3s,width .3s}
+.cf-dots button.on{background:#D9B56A;width:46px}
+@media(max-width:720px){.cf-nav{display:none}.cf{padding:48px 0 40px}.cf-stage{height:400px;margin-top:24px}}
+@media (prefers-reduced-motion:reduce){.cf-card,.cf-img img{transition:none}}
 </style>
 </head>
 <body>
@@ -544,6 +572,36 @@ footer li{list-style:none;margin-bottom:8px}
       </figure>
       </div>
       <ul class="levels-key" aria-hidden="true"><li class="k1">1. lakás</li><li class="k2">2. lakás</li><li class="k3">3. lakás · kétszintes</li><li class="k4">4. lakás</li><li class="k5">5. lakás</li></ul>
+    </div>
+
+
+    <div class="cf" aria-roledescription="körhinta" aria-label="Lakások áttekintése">
+      <div class="cf-head"><p class="eyebrow">Lapozzon a lakások között</p><h3>Öt otthon, <i>egy pillantásra</i></h3></div>
+      <button class="cf-nav cf-prev" aria-label="Előző lakás">&#8249;</button>
+      <div class="cf-stage">
+        <article class="cf-card" data-flat="1" role="button" tabindex="-1" aria-label="1. lakás – 65,71 m² · 2. emelet · 2 szoba">
+          <div class="cf-img"><img src="images/lakasok/l1-nappali.webp" alt="" class="on" loading="lazy" draggable="false"><img src="images/lakasok/l1-haloszoba.webp" alt="" loading="lazy" draggable="false"><img src="images/lakasok/l1-furdoszoba.webp" alt="" loading="lazy" draggable="false"></div>
+          <div class="cf-body"><p class="cf-no">01 · Lakás</p><h4>1. lakás</h4><p class="cf-meta">65,71 m² · 2. emelet · 2 szoba</p><span class="cf-go">Megnézem</span></div>
+        </article>
+        <article class="cf-card" data-flat="2" role="button" tabindex="-1" aria-label="2. lakás – 54,34 m² · 2. emelet · 2 szoba">
+          <div class="cf-img"><img src="images/lakasok/l2-nappali.webp" alt="" class="on" loading="lazy" draggable="false"><img src="images/lakasok/l2-haloszoba.webp" alt="" loading="lazy" draggable="false"><img src="images/lakasok/l2-furdoszoba.webp" alt="" loading="lazy" draggable="false"></div>
+          <div class="cf-body"><p class="cf-no">02 · Lakás</p><h4>2. lakás</h4><p class="cf-meta">54,34 m² · 2. emelet · 2 szoba</p><span class="cf-go">Megnézem</span></div>
+        </article>
+        <article class="cf-card" data-flat="3" role="button" tabindex="-1" aria-label="3. lakás – 71,62 m² · kétszintes · 3 szoba">
+          <div class="cf-img"><img src="images/lakasok/l3-nappali.webp" alt="" class="on" loading="lazy" draggable="false"><img src="images/lakasok/l3-konyha.webp" alt="" loading="lazy" draggable="false"><img src="images/lakasok/l3-haloszoba-1.webp" alt="" loading="lazy" draggable="false"><img src="images/lakasok/l3-furdoszoba.webp" alt="" loading="lazy" draggable="false"></div>
+          <div class="cf-body"><p class="cf-no">03 · Lakás</p><h4>3. lakás</h4><p class="cf-meta">71,62 m² · kétszintes · 3 szoba</p><span class="cf-go">Megnézem</span></div>
+        </article>
+        <article class="cf-card" data-flat="4" role="button" tabindex="-1" aria-label="4. lakás – 52,97 m² · tetőtér · 2 szoba">
+          <div class="cf-img"><img src="images/lakasok/l4-nappali.webp" alt="" class="on" loading="lazy" draggable="false"><img src="images/lakasok/l4-haloszoba.webp" alt="" loading="lazy" draggable="false"><img src="images/lakasok/l4-furdoszoba.webp" alt="" loading="lazy" draggable="false"></div>
+          <div class="cf-body"><p class="cf-no">04 · Lakás</p><h4>4. lakás</h4><p class="cf-meta">52,97 m² · tetőtér · 2 szoba</p><span class="cf-go">Megnézem</span></div>
+        </article>
+        <article class="cf-card" data-flat="5" role="button" tabindex="-1" aria-label="5. lakás – 51,16 m² · tetőtér · 2 szoba">
+          <div class="cf-img"><img src="images/lakasok/l5-nappali.webp" alt="" class="on" loading="lazy" draggable="false"><img src="images/lakasok/l5-haloszoba.webp" alt="" loading="lazy" draggable="false"><img src="images/lakasok/l5-furdoszoba.webp" alt="" loading="lazy" draggable="false"></div>
+          <div class="cf-body"><p class="cf-no">05 · Lakás</p><h4>5. lakás</h4><p class="cf-meta">51,16 m² · tetőtér · 2 szoba</p><span class="cf-go">Megnézem</span></div>
+        </article>
+      </div>
+      <button class="cf-nav cf-next" aria-label="Következő lakás">&#8250;</button>
+      <div class="cf-dots"></div>
     </div>
 
     <div class="flat-tabs reveal" role="tablist" aria-label="Lakások">
@@ -1158,6 +1216,51 @@ document.querySelectorAll('.zone').forEach(function(z){
   });
 });
 
+
+/* --- lakáskártyák: 3D körhinta --- */
+(function(){
+  var cf=document.querySelector('.cf');if(!cf)return;
+  var stage=cf.querySelector('.cf-stage'),cards=[].slice.call(cf.querySelectorAll('.cf-card')),dots=cf.querySelector('.cf-dots'),cur=0,timer=null;
+  cards.forEach(function(c,i){var b=document.createElement('button');b.setAttribute('aria-label',(i+1)+'. lakás');b.addEventListener('click',function(){go(i);});dots.appendChild(b);});
+  function layout(){
+    var w=cards[0].offsetWidth;
+    cards.forEach(function(c,i){
+      var d=i-cur,a=Math.abs(d);
+      c.style.transform='translateX(calc(-50% + '+(d*w*0.62)+'px)) translateZ('+(-a*230)+'px) rotateY('+(-Math.sign(d)*Math.min(a,1)*42)+'deg)';
+      c.style.zIndex=10-a;c.style.opacity=a>2?0:a>1?.45:1;c.style.filter=a?'brightness(.55)':'none';
+      c.classList.toggle('center',!d);c.tabIndex=d?-1:0;c.style.pointerEvents=a>2?'none':'auto';
+    });
+    [].forEach.call(dots.children,function(b,i){b.classList.toggle('on',i===cur);});
+  }
+  function cycle(c){
+    stop();var ims=c.querySelectorAll('img');if(ims.length<2)return;var k=0;
+    timer=setInterval(function(){ims[k].classList.remove('on');k=(k+1)%ims.length;ims[k].classList.add('on');},1600);
+  }
+  function stop(){clearInterval(timer);timer=null;}
+  function reset(c){var ims=c.querySelectorAll('img');ims.forEach(function(m,i){m.classList.toggle('on',!i);});}
+  function go(i){i=(i+cards.length)%cards.length;if(i!==cur){reset(cards[cur]);stop();}cur=i;layout();}
+  function open(c){
+    var t=document.getElementById('ft-'+c.getAttribute('data-flat'));
+    if(window.selectFlat)selectFlat(t);else t.click();
+    document.querySelector('.flat-tabs').scrollIntoView({behavior:reduce?'auto':'smooth'});
+  }
+  cards.forEach(function(c,i){
+    c.addEventListener('click',function(){if(moved)return;if(i===cur)open(c);else go(i);});
+    c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(c);}});
+    c.addEventListener('mouseenter',function(){if(i===cur)cycle(c);});
+    c.addEventListener('mouseleave',function(){stop();});
+  });
+  cf.querySelector('.cf-prev').addEventListener('click',function(){go(cur-1);});
+  cf.querySelector('.cf-next').addEventListener('click',function(){go(cur+1);});
+  cf.addEventListener('keydown',function(e){if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1);});
+  var sx=null,moved=false;
+  stage.addEventListener('pointerdown',function(e){sx=e.clientX;moved=false;stage.classList.add('drag');});
+  window.addEventListener('pointermove',function(e){if(sx!==null&&Math.abs(e.clientX-sx)>8)moved=true;});
+  window.addEventListener('pointerup',function(e){if(sx===null)return;var dx=e.clientX-sx;sx=null;stage.classList.remove('drag');if(Math.abs(dx)>50)go(cur+(dx<0?1:-1));setTimeout(function(){moved=false;},0);});
+  window.addEventListener('resize',layout);
+  if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&e.target===cards[cur]&&matchMedia('(hover:none)').matches)cycle(cards[cur]);});},{threshold:.6}).observe(cards[0]);}
+  layout();
+})();
 /* --- alaprajz / felülnézet váltó --- */
 document.querySelectorAll('.flat-panel').forEach(function(panel){
   var btns=panel.querySelectorAll('.fv-btn');
